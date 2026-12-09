@@ -1,6 +1,6 @@
 # Assignment 5: Design a safe tool for your client
 
-**Due:** Saturday 19 December 2026, 11:59 PM · Individual · Submit on Google Classroom
+**Due:** Sunday 27 December 2026, 11:59 PM · Individual · Submit on Google Classroom
 
 You turn the notice search into an MCP server for **one specific client**, decided by your roll number. There is no single right design: your client, your constraint and your numbers are different from your classmates'. You will defend your design in a 5-minute viva.
 
