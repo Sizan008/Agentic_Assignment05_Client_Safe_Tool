@@ -26,6 +26,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import TextContent
 
+from bangla import expand
 from retrieval.search import Retriever, load_config, load_notices
 from safety import OFFICIAL_SOURCE, UNTRUSTED_NOTE, clean_notice
 
@@ -41,6 +42,7 @@ NOTICES = [clean_notice(n) for n in load_notices(ROOT / "data" / "notices.jsonl"
 BY_ID = {n["doc_id"]: n for n in NOTICES}
 REPLACED_BY = {n["supersedes"]: n["doc_id"] for n in NOTICES if n.get("supersedes")}
 retriever = Retriever(load_config(ROOT / "config.yaml"), NOTICES)
+VOCABULARY = frozenset(retriever.bm25.idf)
 
 HTTP_MODE = False
 caller_role = ContextVar("caller_role", default="student")
@@ -201,7 +203,7 @@ def put_replacements_first(ids):
 
 
 def find(query, k):
-    hits = retriever.search(query, user_role=caller_role.get(), k=k)
+    hits = retriever.search(expand(query, VOCABULARY), user_role=caller_role.get(), k=k)
     return [h["doc_id"] for h in hits]
 
 
@@ -214,7 +216,9 @@ mcp = NoticeServer("iit-notices")
 def search_notices(query: str, max_results: int = 5) -> list:
     """Search IIT notices (exams, routines, deadlines, fees, duty rosters, equipment loans, events).
 
-    Use this first, whenever you do not already know the notice id. Returns up to
+    Use this first, whenever you do not already know the notice id. The query may be
+    in English, Bangla or Banglish (Bangla written in Latin letters): pass the user's
+    words as they are, without translating them. Returns up to
     max_results (1-20, default 5) notices, best match first, each as JSON with
     doc_id, source, published, title and text. Long results are cut
     ("truncated": true): call get_notice for the full text. "replaced_by" means the
