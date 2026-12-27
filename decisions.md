@@ -95,4 +95,4 @@ Agent: Claude (in the Claude app). It analysed the template, wrote `server.py`, 
 | What I asked the agent for | What I checked first | What I checked after |
 |----------------------------|----------------------|----------------------|
 | Phase 1: safe server (two tools, role, audit, budget, club notice) | My scenario card | Ran pytest (28 passed) and `clients/nightly.py` on my PC |
-| Phase 2: Bangla/Banglish search and fill `decisions.md` | Phase 1 pushed to my repo | <fill after you run and review it> |
+| Phase 2: Bangla/Banglish search and fill `decisions.md` | Phase 1 pushed to my repo | Ran pytest (45 passed) and clients/nightly.py on my PC, then pushed |
